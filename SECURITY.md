@@ -4,9 +4,11 @@
 
 Please do not report a security problem in a public issue, a pull request or a discussion.
 
-Report it privately on GitHub instead. Open the repository the problem is in, go to the tab
-**Security** and choose **Report a vulnerability**. Only the maintainers see the report. If you
-are not sure which repository it belongs to, pick the one closest to it. We move it if needed.
+Report it privately on GitHub instead, in the repository
+[vanillabp-blueprints/blueprints](https://github.com/vanillabp-blueprints/blueprints). All
+blueprint repositories are generated from it, so that is where a fix is made and where we watch
+for reports. Open its tab **Security** and choose **Report a vulnerability**. Only the maintainers
+see the report. Please name the blueprint repository where you found the problem.
 
 A good report says which artifact and version you use, what an attacker can do, and how to see it
 happen. A small example or the steps to reproduce help us most.
