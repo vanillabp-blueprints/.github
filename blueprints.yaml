@@ -1414,7 +1414,7 @@ blueprints:
     composes_with: [cockpit-user-task-backend, cockpit-user-task-application, cockpit-user-task-application-proxy]
     docs:
       - https://github.com/vanillabp/business-cockpit/wiki/User-task-forms-and-status-sites
-      - https://github.com/vanillabp/business-cockpit/blob/main/skills/business-cockpit-creator/references/module-loading.md
+      - https://github.com/vanillabp/skills/blob/main/skills/business-cockpit-creator/references/module-loading.md
       - https://github.com/vanillabp/business-cockpit-module-kit
     platforms:
       springboot:
@@ -1568,7 +1568,7 @@ blueprints:
       spi: [WorkflowPage, WorkflowList, defineBcElement, getUserTasks]
     composes_with: [cockpit-workflow-details-backend, cockpit-workflow-details-application]
     docs:
-      - https://github.com/vanillabp/business-cockpit/blob/main/skills/business-cockpit-creator/references/module-loading.md
+      - https://github.com/vanillabp/skills/blob/main/skills/business-cockpit-creator/references/module-loading.md
       - https://github.com/vanillabp/business-cockpit-module-kit
     platforms:
       springboot:
@@ -1660,7 +1660,7 @@ blueprints:
       spi: [Header, defineBcElement, openDialog, closeDialog]
     composes_with: [cockpit-header-extension-backend, cockpit-header-extension-application]
     docs:
-      - https://github.com/vanillabp/business-cockpit/blob/main/skills/business-cockpit-creator/references/module-loading.md#the-other-extension-points
+      - https://github.com/vanillabp/skills/blob/main/skills/business-cockpit-creator/references/module-loading.md#the-other-extension-points
       - https://github.com/vanillabp/business-cockpit-module-kit
     platforms:
       springboot:
@@ -1721,7 +1721,7 @@ blueprints:
     composes_with: [bpmn-history-and-diagram, cockpit-workflow-details-frontend]
     docs:
       - https://bpmn.io/toolkit/bpmn-js/
-      - https://github.com/vanillabp/business-cockpit/blob/main/skills/business-cockpit-creator/references/module-loading.md
+      - https://github.com/vanillabp/skills/blob/main/skills/business-cockpit-creator/references/module-loading.md
       - https://github.com/vanillabp/business-cockpit-module-kit
     platforms:
       springboot:
@@ -1756,7 +1756,7 @@ blueprints:
     composes_with: [module-process-driver, cockpit-user-task-frontend]
     docs:
       - https://github.com/vanillabp/business-cockpit/wiki/Developing-UI-components-locally#the-dev-shell-simulator
-      - https://github.com/vanillabp/business-cockpit/blob/main/skills/business-cockpit-creator/references/module-loading.md
+      - https://github.com/vanillabp/skills/blob/main/skills/business-cockpit-creator/references/module-loading.md
       - https://github.com/vanillabp/business-cockpit-module-kit
     platforms:
       springboot:
