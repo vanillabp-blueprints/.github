@@ -169,6 +169,12 @@
           "uniqueItems": true,
           "items": { "$ref": "#/$defs/blueprintId" }
         },
+        "video": {
+          "description": "Optional. The YouTube video which explains this blueprint. The organisation page links it in the column 'YouTube'.",
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://www\\.youtube\\.com/watch\\?v=[A-Za-z0-9_-]+$"
+        },
         "docs": {
           "description": "Reference documentation this blueprint links instead of repeating it.",
           "type": "array",

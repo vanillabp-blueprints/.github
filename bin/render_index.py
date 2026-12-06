@@ -113,17 +113,20 @@ def render(blueprints):
         if category in CATEGORY_INTROS:
             lines += [CATEGORY_INTROS[category], ""]
         lines += [
-            "| Blueprint | What it shows | BPMN elements | Platforms |",
-            "|---|---|---|---|",
+            "| Blueprint | What it shows | BPMN elements | Platforms | YouTube |",
+            "|---|---|---|---|---|",
         ]
         for blueprint in of_category:
             elements = (
                 ", ".join(f"`{element}`" for element in blueprint["covers"]["bpmn"])
                 or "—"
             )
+            # One letter keeps the column narrow. Most blueprints have no video yet, and
+            # their cell stays empty rather than saying so in every row.
+            video = f"[Y]({blueprint['video']})" if "video" in blueprint else ""
             lines.append(
                 f"| `{blueprint['id']}` | {blueprint['title']} | {elements}"
-                f" | {platforms_cell(blueprint)} |"
+                f" | {platforms_cell(blueprint)} | {video} |"
             )
         lines.append("")
 

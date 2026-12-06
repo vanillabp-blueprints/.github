@@ -106,6 +106,7 @@ blueprints:
         - "@WorkflowService"
         - "@WorkflowTask"
     composes_with: [showcase-loan-service]
+    video: https://www.youtube.com/watch?v=gDUeLp8eB-c
     docs:
       - https://github.com/vanillabp/adapter-platform-integration/wiki/Workflow-modules#do-i-need-to-define-a-workflow-module
       - https://github.com/vanillabp/adapter-platform-integration/wiki/Spring-Boot-integration#zero-configuration-the-classpath-is-the-configuration
