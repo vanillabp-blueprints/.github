@@ -9,7 +9,7 @@ this page. Users and AI agents read the files it describes.
 | `blueprints.schema.json` | The JSON schema `blueprints.yaml` is checked against. |
 | `AGENTS.md` | The rules for all blueprints, so that the `AGENTS.md` of a single blueprint stays short. |
 | `CLAUDE.md` | Points an agent of Claude Code to `AGENTS.md`, whose section "How we write" holds for every text of this repository. |
-| `profile/README.md` | The organisation page. Everything between the `BEGIN GENERATED` and `END GENERATED` markers is rendered from `blueprints.yaml`, so edit the index and not the page. One table per category, with a column which links the repository of each platform. |
+| `profile/README.md` | The organisation page. Everything between the `BEGIN GENERATED` and `END GENERATED` markers is rendered from `blueprints.yaml`, so edit the index and not the page. One table per category, with a column which links the repository of each platform and a column which links the YouTube video of a blueprint, where it has one (`video`). |
 
 ## Changing the catalogue
 

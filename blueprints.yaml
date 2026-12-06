@@ -105,7 +105,8 @@ blueprints:
       spi:
         - "@WorkflowService"
         - "@WorkflowTask"
-    composes_with: [showcase-standalone]
+    composes_with: [showcase-loan-service]
+    video: https://www.youtube.com/watch?v=gDUeLp8eB-c
     docs:
       - https://github.com/vanillabp/adapter-platform-integration/wiki/Workflow-modules#do-i-need-to-define-a-workflow-module
       - https://github.com/vanillabp/adapter-platform-integration/wiki/Spring-Boot-integration#zero-configuration-the-classpath-is-the-configuration
@@ -202,6 +203,7 @@ blueprints:
         - "@WorkflowService"
         - "ProcessService#startWorkflow"
     composes_with: [module-single]
+    video: https://www.youtube.com/watch?v=gLzGIpQrXG8
     docs:
       - https://github.com/vanillabp/adapter-platform-integration/wiki/BPMS-migration
       - https://github.com/vanillabp/adapter-platform-integration/wiki/Spring-Boot-integration#configure-the-adapters
@@ -1867,37 +1869,74 @@ blueprints:
   # Showcase
   # ----------------------------------------------------------------------------------
 
-  - id: showcase-standalone
-    title: A complete application
+  - id: showcase-loan-service
+    title: A complete application with the Business Cockpit
     summary: >
-      A complete business process application without a UI, which combines the aspects the
-      other blueprints show one by one. Meant as a reference, not as an entry point. For that,
-      start with module-single.
+      A loan service with two workflow modules on Spring Boot, the systems around it behind ports
+      and adapters with a simulator, and the Business Cockpit it reports to, with a user interface
+      in Vue. Meant as a reference for how a whole application is put together, not as an entry
+      point. For that, start with module-single.
     category: showcase
-    base: module-standalone
+    base: module-multi
     bpms: [camunda7, camunda8, operaton, cibseven]
     persistence: [jpa]
     covers:
       bpmn:
         - bpmn:ServiceTask
         - bpmn:UserTask
+        - bpmn:SendTask
+        - bpmn:ReceiveTask
+        - bpmn:BusinessRuleTask
+        - bpmn:CallActivity
+        - bpmn:SubProcess
+        - bpmn:MultiInstanceLoopCharacteristics
         - bpmn:ExclusiveGateway
+        - bpmn:EventBasedGateway
+        - bpmn:IntermediateCatchEvent
+        - bpmn:IntermediateThrowEvent
         - bpmn:BoundaryEvent
-        - bpmn:TimerEventDefinition
         - bpmn:BoundaryEvent/bpmn:TimerEventDefinition
+        - bpmn:BoundaryEvent/bpmn:MessageEventDefinition
+        - bpmn:BoundaryEvent/bpmn:ErrorEventDefinition
+        - bpmn:BoundaryEvent/bpmn:EscalationEventDefinition
+        - bpmn:TimerEventDefinition
+        - bpmn:MessageEventDefinition
+        - bpmn:ErrorEventDefinition
+        - bpmn:EscalationEventDefinition
+        - bpmn:SignalEventDefinition
       spi:
         - "@WorkflowService"
+        - "@WorkflowService#secondaryBpmnProcesses"
+        - "@BpmnProcess"
         - "@WorkflowTask"
         - "@TaskId"
         - "@TaskEvent"
+        - "@TaskParam"
+        - "@MultiInstanceElement"
+        - "@NoSyncWithBPMS"
+        - "@UserTaskDetailsProvider"
+        - "@WorkflowDetailsProvider"
         - "ProcessService#startWorkflow"
         - "ProcessService#completeUserTask"
-    composes_with: [module-standalone]
+        - "ProcessService#correlateMessage"
+        - "BusinessCockpitService#aggregateChanged"
+    composes_with:
+      - module-multi
+      - module-interaction
+      - module-simulator
+      - module-process-driver
+      - persistence-audited-aggregate
+      - bpmn-business-rule-task
+      - cockpit-user-task-application
+      - cockpit-usertasks-in-the-application
     docs:
+      - https://github.com/vanillabp-blueprints/showcase-vuejs/blob/main/showcase-package/README.md#the-practices-it-shows
       - https://github.com/vanillabp/adapter-platform-integration/wiki/Home
-      - https://github.com/vanillabp/adapter-platform-integration/wiki/Spring-Boot-integration
+      - https://github.com/vanillabp/business-cockpit/wiki
     platforms:
       springboot:
-        status: planned
+        status: available
+        repo: https://github.com/vanillabp-blueprints/showcase-vuejs
+        agents_md: https://raw.githubusercontent.com/vanillabp-blueprints/showcase-vuejs/main/AGENTS.md
       quarkus:
         status: planned
