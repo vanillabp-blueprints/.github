@@ -105,7 +105,7 @@ blueprints:
       spi:
         - "@WorkflowService"
         - "@WorkflowTask"
-    composes_with: [showcase-standalone]
+    composes_with: [showcase-loan-service]
     docs:
       - https://github.com/vanillabp/adapter-platform-integration/wiki/Workflow-modules#do-i-need-to-define-a-workflow-module
       - https://github.com/vanillabp/adapter-platform-integration/wiki/Spring-Boot-integration#zero-configuration-the-classpath-is-the-configuration
@@ -1935,6 +1935,6 @@ blueprints:
       springboot:
         status: available
         repo: https://github.com/vanillabp-blueprints/showcase-vuejs
-        agents_md: https://github.com/vanillabp-blueprints/showcase-vuejs/blob/main/AGENTS.md
+        agents_md: https://raw.githubusercontent.com/vanillabp-blueprints/showcase-vuejs/main/AGENTS.md
       quarkus:
         status: planned

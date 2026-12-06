@@ -61,6 +61,11 @@ Nobody writes the status of a platform by hand. The split job of the monorepo se
 says that a platform does not know what the blueprint is about, and it needs a one-sentence
 reason. Do not edit a status to make the page show something which does not exist yet.
 
+A showcase is the exception. It is not split from the monorepo but built in a repository of its
+own, so a person sets its status to `available` once that repository exists. Its repository needs
+no name of the form `<id>-<platform>`, but it has to belong to the organisation and carry an
+`AGENTS.md`. `bin/validate_index.py` checks both.
+
 The schema is the second question. It keeps the page from advertising a repository which is not
 there. So a rule taken out of it is a promise given up. Ask before you loosen one.
 

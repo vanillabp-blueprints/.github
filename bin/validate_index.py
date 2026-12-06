@@ -21,6 +21,12 @@ FRONTEND_PLATFORMS = ("react", "angular", "vue")
 REPO_URL = "https://github.com/{org}/{id}-{platform}"
 AGENTS_MD_URL = "https://raw.githubusercontent.com/{org}/{id}-{platform}/main/AGENTS.md"
 
+# A showcase is not split from the monorepo. It is built in a repository of its own, so its name
+# does not follow '<id>-<platform>'. It has to be a repository of the organisation, and its
+# AGENTS.md has to be the raw file of that same repository.
+SHOWCASE_REPO_PREFIX = f"https://github.com/{ORG}/"
+SHOWCASE_AGENTS_MD_URL = "https://raw.githubusercontent.com/{org}/{name}/main/AGENTS.md"
+
 
 def fail(errors):
     for error in errors:
@@ -78,6 +84,9 @@ def semantic_errors(index):
             entry = blueprint.get("platforms", {}).get(platform, {})
             if entry.get("status") != "available":
                 continue
+            if blueprint.get("category") == "showcase":
+                errors.extend(showcase_url_errors(blueprint_id, platform, entry))
+                continue
             expected = {
                 "repo": REPO_URL.format(org=ORG, id=blueprint_id, platform=platform),
                 "agents_md": AGENTS_MD_URL.format(
@@ -92,6 +101,23 @@ def semantic_errors(index):
                     )
 
     return errors
+
+
+def showcase_url_errors(blueprint_id, platform, entry):
+    repo = entry.get("repo") or ""
+    name = repo[len(SHOWCASE_REPO_PREFIX):] if repo.startswith(SHOWCASE_REPO_PREFIX) else ""
+    if not name or "/" in name:
+        return [
+            f"{blueprint_id}/{platform}: 'repo' is '{repo}',"
+            f" expected a repository of {SHOWCASE_REPO_PREFIX}"
+        ]
+    expected = SHOWCASE_AGENTS_MD_URL.format(org=ORG, name=name)
+    if entry.get("agents_md") != expected:
+        return [
+            f"{blueprint_id}/{platform}: 'agents_md' is '{entry.get('agents_md')}',"
+            f" expected '{expected}'"
+        ]
+    return []
 
 
 def main():
