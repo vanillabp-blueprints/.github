@@ -60,7 +60,7 @@ core files, and how to add it to an existing project.
 
 <!-- BEGIN GENERATED - edit blueprints.yaml, not this section -->
 
-56 blueprints, published today: 49 of 50 for Spring Boot, 50 of 51 for Quarkus, 10 of 10 for the frontends of the Business Cockpit. If a blueprint has not been published for a platform yet, the platform is listed as planned, not left out. If a blueprint cannot exist for a platform, the platform is listed as not applicable, with the reason.
+56 blueprints, published today: 50 of 50 for Spring Boot, 50 of 51 for Quarkus, 10 of 10 for the frontends of the Business Cockpit. If a blueprint has not been published for a platform yet, the platform is listed as planned, not left out. If a blueprint cannot exist for a platform, the platform is listed as not applicable, with the reason.
 
 ### Workflow module structure and runtime
 
@@ -143,7 +143,7 @@ Blueprints for a workflow module whose user tasks the [Business Cockpit](https:/
 
 | Blueprint | What it shows | BPMN elements | Platforms |
 |---|---|---|---|
-| `showcase-standalone` | A complete application | `bpmn:ServiceTask`, `bpmn:UserTask`, `bpmn:ExclusiveGateway`, `bpmn:BoundaryEvent`, `bpmn:TimerEventDefinition`, `bpmn:BoundaryEvent/bpmn:TimerEventDefinition` | Spring Boot *(planned)*<br>Quarkus *(planned)* |
+| `showcase-loan-service` | A complete application with the Business Cockpit | `bpmn:ServiceTask`, `bpmn:UserTask`, `bpmn:SendTask`, `bpmn:ReceiveTask`, `bpmn:BusinessRuleTask`, `bpmn:CallActivity`, `bpmn:SubProcess`, `bpmn:MultiInstanceLoopCharacteristics`, `bpmn:ExclusiveGateway`, `bpmn:EventBasedGateway`, `bpmn:IntermediateCatchEvent`, `bpmn:IntermediateThrowEvent`, `bpmn:BoundaryEvent`, `bpmn:BoundaryEvent/bpmn:TimerEventDefinition`, `bpmn:BoundaryEvent/bpmn:MessageEventDefinition`, `bpmn:BoundaryEvent/bpmn:ErrorEventDefinition`, `bpmn:BoundaryEvent/bpmn:EscalationEventDefinition`, `bpmn:TimerEventDefinition`, `bpmn:MessageEventDefinition`, `bpmn:ErrorEventDefinition`, `bpmn:EscalationEventDefinition`, `bpmn:SignalEventDefinition` | [Spring Boot](https://github.com/vanillabp-blueprints/showcase-vuejs)<br>Quarkus *(planned)* |
 
 <!-- END GENERATED -->
 
