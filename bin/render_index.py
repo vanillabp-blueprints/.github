@@ -121,9 +121,9 @@ def render(blueprints):
                 ", ".join(f"`{element}`" for element in blueprint["covers"]["bpmn"])
                 or "—"
             )
-            # One letter keeps the column narrow. Most blueprints have no video yet, and
+            # A short word keeps the column narrow. Most blueprints have no video yet, and
             # their cell stays empty rather than saying so in every row.
-            video = f"[Y]({blueprint['video']})" if "video" in blueprint else ""
+            video = f"[Yes]({blueprint['video']})" if "video" in blueprint else ""
             lines.append(
                 f"| `{blueprint['id']}` | {blueprint['title']} | {elements}"
                 f" | {platforms_cell(blueprint)} | {video} |"
