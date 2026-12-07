@@ -18,11 +18,10 @@ Blueprints are meant to be copied. They all use the same package structure, the 
 placeholders and the same test setup. So if you understand one, you understand all of them. To
 combine two of them, you apply two deltas.
 
-Every blueprint is built and tested on every business process engine it claims. That happens on
-each change, and again each night against the current state of VanillaBP:
+Every blueprint is built and tested on every business process engine it claims, against the
+versions its POM names. That happens on each change:
 
 [![Build](https://github.com/vanillabp-blueprints/blueprints/actions/workflows/build.yaml/badge.svg)](https://github.com/vanillabp-blueprints/blueprints/actions/workflows/build.yaml)
-[![Nightly](https://github.com/vanillabp-blueprints/blueprints/actions/workflows/nightly.yaml/badge.svg)](https://github.com/vanillabp-blueprints/blueprints/actions/workflows/nightly.yaml)
 
 ### How to use a blueprint
 
